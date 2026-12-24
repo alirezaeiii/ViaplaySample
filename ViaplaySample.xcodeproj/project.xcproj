@@ -10,6 +10,15 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/exyte/PopupView.git",
+      "version": {
+        "up-to-next-major-version": "5.0.11",
+      },
+    },
+  ],
   "files": [
     { "kind": "folder", "path": "ViaplaySample", "target-membership": [ "ViaplaySample" ] },
     { "kind": "folder", "path": "ViaplaySampleTests", "target-membership": [ "ViaplaySampleTests" ] },
@@ -34,6 +43,13 @@
         "compile-sources",
         "frameworks",
         "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "PopupView",
+          "product-name": "PopupView",
+          "build-phase": { "build-phase": "frameworks" },
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
