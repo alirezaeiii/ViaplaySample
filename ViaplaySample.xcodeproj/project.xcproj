@@ -22,7 +22,6 @@
   "files": [
     { "kind": "folder", "path": "ViaplaySample", "target-membership": [ "ViaplaySample" ] },
     { "kind": "folder", "path": "ViaplaySampleTests", "target-membership": [ "ViaplaySampleTests" ] },
-    { "kind": "folder", "path": "ViaplaySampleUITests", "target-membership": [ "ViaplaySampleUITests" ] },
     {
       "kind": "group",
       "name": "Products",
