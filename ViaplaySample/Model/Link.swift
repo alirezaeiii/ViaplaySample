@@ -34,6 +34,12 @@ extension Link {
 }
 
 extension Link {
+    var cleanHref: String {
+        href.cleanHref()
+    }
+}
+
+extension Link {
     static var link: Link {
         .init(
             id: "1",

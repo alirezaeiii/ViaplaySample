@@ -14,10 +14,6 @@ struct SectionView: View {
     
     @Binding var navigationPath: [NavigationPath]
     
-    private var cleanHref: String {
-        link.href.cleanHref()
-    }
-    
     var body: some View {
         VStack {
             
@@ -44,7 +40,7 @@ struct SectionView: View {
                     .refreshable {
                         await viewModel.refresh(
                             link.id,
-                            cleanHref,
+                            link.cleanHref,
                             showIndicator: false
                         )
                     }
@@ -52,14 +48,14 @@ struct SectionView: View {
                 
             } onRetry: {
                 Task {
-                    await viewModel.load(link.id, cleanHref)
+                    await viewModel.load(link.id, link.cleanHref)
                 }
             }
         }
         .navigationTitle(link.title)
         .navigationBarTitleDisplayMode(.inline)
         .task {
-            await viewModel.load(link.id, cleanHref)
+            await viewModel.load(link.id, link.cleanHref)
         }
     }
 }
