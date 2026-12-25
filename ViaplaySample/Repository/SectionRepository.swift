@@ -29,9 +29,10 @@ class SectionRepository: RepositoryProtocol {
             let predicate = #Predicate<SectionEntity> {
                 $0.id == id
             }
-            let descriptor = FetchDescriptor<SectionEntity>(
+            var descriptor = FetchDescriptor<SectionEntity>(
                 predicate: predicate
             )
+            descriptor.fetchLimit = 1
             guard let entity = try modelContext.fetch(descriptor).first else {
                 return nil
             }
@@ -54,8 +55,8 @@ class SectionRepository: RepositoryProtocol {
     
     @MainActor
     private func persist(_ sectionDTO: SectionResponse) throws {
-        try delete(section: sectionDTO)
         let section = Section(from: sectionDTO)
+        try delete(section: section)
         try append(section: section)
         try modelContext.save()
     }
@@ -67,8 +68,8 @@ class SectionRepository: RepositoryProtocol {
     }
     
     @MainActor
-    private func delete(section: SectionResponse) throws {
-        let id = section.sectionId
+    private func delete(section: Section) throws {
+        let id = section.id
         let predicate = #Predicate<SectionEntity> {
             $0.id == id
         }
