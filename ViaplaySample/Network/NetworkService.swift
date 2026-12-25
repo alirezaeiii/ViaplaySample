@@ -8,7 +8,6 @@
 import Foundation
 
 protocol NetworkServiceProtocol {
-    func perform(request: RequestProtocol) async throws -> Data
     func perform<T: Decodable>(request: RequestProtocol) async throws -> T
     func perform<T: Decodable>(url: URL) async throws -> T
 }
@@ -31,10 +30,6 @@ final class NetworkService: NetworkServiceProtocol {
         self.session = session ?? URLSession(configuration: config)
     }
     
-    func perform(request: RequestProtocol) async throws -> Data {
-        return try await session.data(for: request.request()).0
-    }
-    
     func perform<T: Decodable>(request: RequestProtocol) async throws -> T {
         let data = try await perform(request: request)
         return try getParsedResult(data: data)
@@ -43,6 +38,10 @@ final class NetworkService: NetworkServiceProtocol {
     func perform<T: Decodable>(url: URL) async throws -> T {
         let data = try await perform(urlRequest: URLRequest(url: url))
         return try getParsedResult(data: data)
+    }
+    
+    private func perform(request: RequestProtocol) async throws -> Data {
+        return try await session.data(for: request.request()).0
     }
     
     private func perform(urlRequest: URLRequest) async throws -> Data {

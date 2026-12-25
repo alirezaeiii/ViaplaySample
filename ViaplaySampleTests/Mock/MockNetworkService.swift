@@ -12,10 +12,6 @@ final class MockNetworkService: NetworkServiceProtocol {
     var mockData: Data?
     var mockError: Error?
     
-    func perform(request: RequestProtocol) async throws -> Data {
-        return try await perform()
-    }
-    
     func perform<T: Decodable>(request: RequestProtocol) async throws -> T {
         let data = try await perform(request: request)
         return try getParsedResult(data: data)
@@ -24,6 +20,10 @@ final class MockNetworkService: NetworkServiceProtocol {
     func perform<T: Decodable>(url: URL) async throws -> T {
         let data = try await perform(urlRequest: URLRequest(url: url))
         return try getParsedResult(data: data)
+    }
+    
+    private func perform(request: RequestProtocol) async throws -> Data {
+        return try await perform()
     }
     
     private func perform(urlRequest: URLRequest) async throws -> Data {
