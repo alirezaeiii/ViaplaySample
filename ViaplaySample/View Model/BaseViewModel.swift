@@ -8,6 +8,7 @@
 import Foundation
 
 @Observable
+@MainActor
 class BaseViewModel<T, QueryType, FetchType> {
     
     @ObservationIgnored
@@ -22,7 +23,6 @@ class BaseViewModel<T, QueryType, FetchType> {
         self.repository = repository
     }
     
-    @MainActor
     func load(
         _ queryType: QueryType,
         _ fetchType: FetchType
@@ -43,7 +43,6 @@ class BaseViewModel<T, QueryType, FetchType> {
         }
     }
     
-    @MainActor
     func refresh(
         _ queryType: QueryType,
         _ fetchType: FetchType,
@@ -70,12 +69,10 @@ class BaseViewModel<T, QueryType, FetchType> {
         }
     }
     
-    @MainActor
     func clearWarning() {
         warning = nil
     }
     
-    @MainActor
     private func update(
         _ queryType: QueryType,
         _ fetchType: FetchType
