@@ -55,21 +55,20 @@ class SectionRepository: RepositoryProtocol {
     
     @MainActor
     private func persist(_ sectionDTO: SectionResponse) throws {
-        let section = Section(from: sectionDTO)
-        try delete(section: section)
-        try append(section: section)
+        let entity = SectionEntity(from: sectionDTO)
+        try delete(entity)
+        try append(entity)
         try modelContext.save()
     }
     
     @MainActor
-    private func append(section: Section) throws {
-        let entity = SectionEntity(from: section)
-        modelContext.insert(entity)
+    private func append(_ sectionEntity: SectionEntity) throws {
+        modelContext.insert(sectionEntity)
     }
     
     @MainActor
-    private func delete(section: Section) throws {
-        let id = section.id
+    private func delete(_ sectionEntity: SectionEntity) throws {
+        let id = sectionEntity.id
         let predicate = #Predicate<SectionEntity> {
             $0.id == id
         }

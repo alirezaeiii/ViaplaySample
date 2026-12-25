@@ -50,17 +50,16 @@ class DashboardRepository: RepositoryProtocol {
         try deleteAll()
 
         for LinkDTO in links {
-            let link = Link(from: LinkDTO)
-            try append(link: link)
+            let entitiy = LinkEntity(from: LinkDTO)
+            try append(entitiy)
         }
 
         try modelContext.save()
     }
     
     @MainActor
-    private func append(link: Link) throws {
-        let entity = LinkEntity(from: link)
-        modelContext.insert(entity)
+    private func append(_ linkEntity: LinkEntity) throws {
+        modelContext.insert(linkEntity)
     }
 
     @MainActor

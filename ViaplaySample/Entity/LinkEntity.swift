@@ -30,3 +30,13 @@ extension LinkEntity {
         )
     }
 }
+
+extension LinkEntity {
+    convenience init(from linkDTO: LinkResponse) {
+        self.init(
+            id: linkDTO.id,
+            title: linkDTO.title,
+            href: linkDTO.href,
+        )
+    }
+}

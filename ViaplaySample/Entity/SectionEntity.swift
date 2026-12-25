@@ -30,3 +30,13 @@ extension SectionEntity {
         )
     }
 }
+
+extension SectionEntity {
+    convenience init(from sectionDTO: SectionResponse) {
+        self.init(
+            id: sectionDTO.sectionId,
+            title: sectionDTO.title,
+            description: sectionDTO.description,
+        )
+    }
+}
