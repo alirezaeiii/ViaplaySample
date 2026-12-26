@@ -34,7 +34,7 @@ final class SectionRepositoryTests: XCTestCase {
         super.tearDown()
     }
     
-    func testFetchUsers() throws {
+    func testFetchSection() throws {
         mockModelContext.storage = [
             SectionEntity(
                 id: "1",
@@ -50,7 +50,7 @@ final class SectionRepositoryTests: XCTestCase {
         XCTAssertEqual(section?.description, "description")
     }
     
-    func testFetchEmptyUsers() throws {
+    func testFetchEmptySection() throws {
         mockModelContext.storage = []
         
         let section = repository.fetch("1")
@@ -59,7 +59,7 @@ final class SectionRepositoryTests: XCTestCase {
     }
     
     @MainActor
-    func testUpdateSections() async throws {
+    func testUpdateSection() async throws {
         let mockSectionDTO = SectionResponse(
             sectionId: "1",
             title: "testTitle",
