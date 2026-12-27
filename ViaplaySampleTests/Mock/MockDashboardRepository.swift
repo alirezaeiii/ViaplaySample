@@ -8,7 +8,7 @@
 import Foundation
 @testable import ViaplaySample
 
-final class MockDashboardRepository: RepositoryProtocol {
+final class MockDashboardRepository: DashboardRepositoryProtocol {
 
     typealias T = [Link]
     typealias QueryType = Void

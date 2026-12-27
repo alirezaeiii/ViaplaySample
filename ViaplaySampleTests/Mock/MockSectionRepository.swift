@@ -8,7 +8,7 @@
 import Foundation
 @testable import ViaplaySample
 
-final class MockSectionRepository: RepositoryProtocol {
+final class MockSectionRepository: SectionRepositoryProtocol {
     
     typealias T = Section
     typealias QueryType = String
