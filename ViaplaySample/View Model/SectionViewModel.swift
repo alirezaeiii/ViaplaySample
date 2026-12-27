@@ -9,7 +9,7 @@ import Foundation
 
 class SectionViewModel: BaseViewModel<Section, String, String> {
     
-    init(repository: some RepositoryProtocol<Section, String, String>) {
+    init(repository: some SectionRepositoryProtocol) {
         super.init(repository: repository)
     }
 }

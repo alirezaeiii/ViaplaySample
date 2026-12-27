@@ -8,7 +8,7 @@
 import Foundation
 import SwiftData
 
-class SectionRepository: RepositoryProtocol {
+class SectionRepository: SectionRepositoryProtocol {
     typealias T = Section
     typealias QueryType = String
     typealias FetchType = String

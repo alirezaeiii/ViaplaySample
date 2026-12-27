@@ -8,7 +8,7 @@
 import Foundation
 import SwiftData
 
-class DashboardRepository: RepositoryProtocol {
+class DashboardRepository: DashboardRepositoryProtocol {
     typealias T = [Link]
     typealias QueryType = Void
     typealias FetchType = Void

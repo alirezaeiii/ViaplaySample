@@ -8,8 +8,8 @@
 import Foundation
 
 class DashboardViewModel: BaseViewModel<[Link], Void, Void> {
-    
-    init(repository: some RepositoryProtocol<[Link], Void, Void>) {
+
+    init(repository: some DashboardRepositoryProtocol) {
         super.init(repository: repository)
     }
 }

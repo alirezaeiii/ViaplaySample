@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import Swinject
 
 enum NavigationPath: Hashable {
     case dashboard
@@ -24,42 +25,19 @@ struct MyApp: App {
     @State private var sectionViewModel: SectionViewModel
     
     init() {
-        do {
-            let container = try ModelContainer(
-                for: SectionEntity.self,
-                LinkEntity.self
-            )
-            
-            modelContainer = container
-            
-            let networkService = NetworkService()
-            let context = container.mainContext
-            
-            let dashboardRepository = DashboardRepository(
-                networkService: networkService,
-                modelContext: context
-            )
-            
-            let sectionRepository = SectionRepository(
-                networkService: networkService,
-                modelContext: context
-            )
-            
-            _dashboardViewModel = State(
-                initialValue: DashboardViewModel(
-                    repository: dashboardRepository
-                )
-            )
-            
-            _sectionViewModel = State(
-                initialValue: SectionViewModel(
-                    repository: sectionRepository
-                )
-            )
-            
-        } catch {
-            fatalError("Failed to initialize SwiftData: \(error)")
-        }
+        let resolver = DependencyContainer.shared.container
+        
+        modelContainer = resolver.resolve(
+            ModelContainer.self
+        )!
+        
+        _dashboardViewModel = State(
+            initialValue: resolver.resolve(DashboardViewModel.self)!
+        )
+        
+        _sectionViewModel = State(
+            initialValue: resolver.resolve(SectionViewModel.self)!
+        )
     }
     
     var body: some Scene {

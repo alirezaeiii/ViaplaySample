@@ -17,6 +17,12 @@
       "version": {
         "up-to-next-major-version": "5.0.11",
       },
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/Swinject/Swinject.git",
+      "version": {
+        "up-to-next-major-version": "2.10.0",
+      },
     },
   ],
   "files": [
@@ -47,6 +53,10 @@
         {
           "package": "PopupView",
           "product-name": "PopupView",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "Swinject",
+          "product-name": "Swinject",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],
