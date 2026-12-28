@@ -10,6 +10,8 @@ A sample showcases Swift, SwiftData, SwiftUI, Swinject and Unit Test.
 * [SwiftData](https://developer.apple.com/xcode/swiftdata/) offers an expressive and lightweight API for modeling and persisting your app's data using pure Swift code.
 * [async-await](https://developer.apple.com/documentation/swift/updating_an_app_to_use_swift_concurrency) is a mechanism used to create and execute asynchronous functions in Swift.
 * [Observable](https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro) SwiftUI provides support for Observation, a Swift-specific implementation of the observer design pattern.
+* [Swinject](https://github.com/swinject/swinject) is a Lightweight dependency injection framework for Swift.
+* [PopupView](https://github.com/exyte/popupview) Toasts, alerts and popups library written with SwiftUI
 
 ## Testing
 Unit testing is done for Repository and ViewModel layers.
