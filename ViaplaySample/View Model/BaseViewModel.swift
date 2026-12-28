@@ -14,10 +14,10 @@ class BaseViewModel<T, QueryType, FetchType> {
     @ObservationIgnored
     private let repository: any RepositoryProtocol<T, QueryType, FetchType>
     
-    var viewState: ViewState = .loading
-    var isRefreshing = false
-    var warning: String?
-    var data: T?
+    private(set) var viewState: ViewState = .loading
+    private(set) var isRefreshing = false
+    private(set) var warning: String?
+    private(set) var data: T?
     
     init(repository: any RepositoryProtocol<T, QueryType, FetchType>) {
         self.repository = repository
