@@ -1,5 +1,5 @@
 # Caching SwiftData
-A sample showcases Swift, SwiftData, SwiftUI and Unit Test.
+A sample showcases Swift, SwiftData, SwiftUI, Swinject and Unit Test.
 
 ## Features
 * MVVM Architecture + Repository design Pattern.
