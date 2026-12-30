@@ -41,8 +41,6 @@ struct DashboardView: View {
                         }
                         .refreshable {
                             await viewModel.refresh(
-                                (),
-                                (),
                                 showIndicator: false
                             )
                         }
@@ -50,7 +48,7 @@ struct DashboardView: View {
                 
             } onRetry: {
                 Task {
-                    await viewModel.load((), ())
+                    await viewModel.load()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -63,7 +61,7 @@ struct DashboardView: View {
         .navigationTitle("Dashboard")
         .navigationBarTitleDisplayMode(.inline)
         .task {
-            await viewModel.load((), ())
+            await viewModel.load()
         }
     }
 }

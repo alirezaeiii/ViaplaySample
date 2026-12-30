@@ -24,8 +24,8 @@ class BaseViewModel<T, QueryType, FetchType> {
     }
     
     func load(
-        _ queryType: QueryType,
-        _ fetchType: FetchType
+        _ queryType: QueryType = (),
+        _ fetchType: FetchType = ()
     ) async {
         viewState = .loading
         let cachedItems = repository.fetch(queryType)
@@ -44,8 +44,8 @@ class BaseViewModel<T, QueryType, FetchType> {
     }
     
     func refresh(
-        _ queryType: QueryType,
-        _ fetchType: FetchType,
+        _ queryType: QueryType = (),
+        _ fetchType: FetchType = (),
         showIndicator: Bool = true
     ) async {
         
