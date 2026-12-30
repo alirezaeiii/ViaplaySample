@@ -9,9 +9,6 @@ import Foundation
 import SwiftData
 
 class DashboardRepository: DashboardRepositoryProtocol {
-    typealias T = [Link]
-    typealias QueryType = Void
-    typealias FetchType = Void
     
     private let modelContext: ModelContextProtocol
     private let networkService: NetworkServiceProtocol
