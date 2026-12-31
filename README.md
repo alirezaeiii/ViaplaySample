@@ -1,5 +1,5 @@
 # Caching SwiftData
-A sample showcases Swift, SwiftData, SwiftUI, Swinject and Unit Test.
+A sample using Swift, SwiftData, SwiftUI, Swinject and Unit Test which showcases offline first in iOS.
 
 ## Features
 * MVVM Architecture + Repository design Pattern.
