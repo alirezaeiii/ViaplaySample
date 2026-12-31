@@ -36,6 +36,8 @@ class BaseViewModel<T, QueryType, FetchType> {
     ) async {
 
         if isCacheValid(for: cacheKey) {
+            data = repository.fetch(queryType)
+            viewState = .completed
             return
         }
 
