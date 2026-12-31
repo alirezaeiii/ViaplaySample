@@ -19,6 +19,8 @@ struct DashboardView: View {
         viewModel.data ?? []
     }
     
+    private let cahceKey = "dashboard"
+    
     var body: some View {
         VStack(spacing: 0) {
             
@@ -41,6 +43,7 @@ struct DashboardView: View {
                         }
                         .refreshable {
                             await viewModel.refresh(
+                                cacheKey: cahceKey,
                                 showIndicator: false
                             )
                         }
@@ -48,7 +51,7 @@ struct DashboardView: View {
                 
             } onRetry: {
                 Task {
-                    await viewModel.load()
+                    await viewModel.load(cacheKey: cahceKey)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -61,7 +64,7 @@ struct DashboardView: View {
         .navigationTitle("Dashboard")
         .navigationBarTitleDisplayMode(.inline)
         .task {
-            await viewModel.load()
+            await viewModel.load(cacheKey: cahceKey)
         }
     }
 }

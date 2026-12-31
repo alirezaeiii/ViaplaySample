@@ -14,6 +14,10 @@ struct SectionView: View {
     
     @Binding var navigationPath: [NavigationPath]
     
+    private var cacheKey: String {
+        "link_\(link.id)"
+    }
+    
     var body: some View {
         VStack {
             
@@ -41,6 +45,7 @@ struct SectionView: View {
                         await viewModel.refresh(
                             link.id,
                             link.cleanHref,
+                            cacheKey: cacheKey,
                             showIndicator: false
                         )
                     }
@@ -48,14 +53,14 @@ struct SectionView: View {
                 
             } onRetry: {
                 Task {
-                    await viewModel.load(link.id, link.cleanHref)
+                    await viewModel.load(link.id, link.cleanHref, cacheKey: cacheKey)
                 }
             }
         }
         .navigationTitle(link.title)
         .navigationBarTitleDisplayMode(.inline)
         .task {
-            await viewModel.load(link.id, link.cleanHref)
+            await viewModel.load(link.id, link.cleanHref, cacheKey: cacheKey)
         }
     }
 }
