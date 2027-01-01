@@ -34,16 +34,15 @@ class BaseViewModel<T, QueryType, FetchType> {
         _ fetchType: FetchType = (),
         cacheKey: String
     ) async {
+        
+        viewState = .loading
+        let cachedItems = repository.fetch(queryType)
 
         if isCacheValid(for: cacheKey) {
-            data = repository.fetch(queryType)
+            data = cachedItems
             viewState = .completed
             return
         }
-
-        viewState = .loading
-
-        let cachedItems = repository.fetch(queryType)
 
         if cachedItems == nil ||
             (cachedItems as? [Any])?.isEmpty == true {
